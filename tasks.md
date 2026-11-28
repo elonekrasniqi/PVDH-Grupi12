@@ -33,5 +33,5 @@ Ky dokument paraqet ndarjen e detyrave për fazën e dytë: detektimin e përjas
 | Multivariate outlier detection (Isolation Forest, LOF) | E | [x] |
 | Handling incorrect detections and outlier treatment | B | [x] |
 | Summary statistics | F | [x] |
-| Multivariate data exploration | B | [ ] |
+| Multivariate data exploration | B | [x] |
 | README documentation | E | [ ] |
