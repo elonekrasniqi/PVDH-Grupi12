@@ -34,4 +34,4 @@ Ky dokument paraqet ndarjen e detyrave për fazën e dytë: detektimin e përjas
 | Handling incorrect detections and outlier treatment | B | [x] |
 | Summary statistics | F | [x] |
 | Multivariate data exploration | B | [x] |
-| README documentation | E | [ ] |
+| README documentation | E | [x] |
