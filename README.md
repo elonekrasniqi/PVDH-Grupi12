@@ -1,5 +1,5 @@
 # Smart Banking Analytics — Fraud Detection
-## Phase I: Data Preprocessing
+## Phase I: Data Preprocessing & Phase II: Outlier Detection and Data Exploration
 
 **University of Prishtina — Faculty of Electrical and Computer Engineering (FIEK)**  
 **Master's Program: Computer and Software Engineering**  
@@ -17,9 +17,9 @@
 
 The objective of **Smart Banking Analytics** is to prepare banking transaction data for future fraud-detection analysis. Transaction records can contain inconsistent formats, missing values, duplicate records, different currencies, and features that are not directly suitable for machine learning. These issues must be addressed before reliable analysis and modeling can take place.
 
-This repository implements **Phase I — Data Preprocessing**. We focused on data cleaning, currency conversion, aggregation, sampling, feature engineering, feature analysis and selection, transformation, normalization, and dimensionality reduction.
+This repository implements **Phase I — Data Preprocessing** and **Phase II — Outlier Detection and Data Exploration**. We focused on data cleaning, currency conversion, aggregation, sampling, feature engineering, feature analysis and selection, transformation, normalization, and dimensionality reduction.
 
-**Scope:** This document reports preprocessing work only. Fraud prediction models, classification accuracy, dashboards, and data visualizations are **not** claimed as Phase I results.
+**Scope:** The Phase I sections report preprocessing work only. Fraud prediction models, classification accuracy, dashboards, and data visualizations are **not** claimed as Phase I results.
 
 ## 2. Dataset and project objective
 
@@ -81,6 +81,7 @@ These figures refer to the validated dataset version used during the project. Do
 - **NumPy** for numerical calculations.
 - **scikit-learn** for feature analysis, train/test splitting, and PCA.
 - **SciPy** for statistical measures used in feature analysis.
+- **Matplotlib** for statistical and exploratory visualizations.
 - **joblib** for saving the fitted PCA pipeline.
 - **unittest / pytest** for automated validation.
 - **Git and GitHub** for version control and collaboration.
@@ -405,32 +406,160 @@ The number of features was reduced from **28 to 14**, a reduction of **50%**, wh
 
 The results above refer to the documented runs. Not every validation claim applies automatically to a future dataset version.
 
-# 6. Project structure
+# 6. Phase II — Outlier Detection, Handling and Data Exploration
+
+Phase II uses the stratified 8A sample as its common starting point. The sample contains 39,997 transactions. Raw USD and behavioral features support interpretable statistics; scaled features support distance-based detection. The fraud label is used for descriptive evaluation, not as an input to the anomaly detectors.
+
+## 6.1 Workflow
+
+8A → univariate (1A) and multivariate (2E) → treatment (3A) → summary statistics and multivariate exploration. The treatment script checks row alignment using transaction identifiers. Original data and treated outputs remain separate.
+
+## 6.2 Univariate outlier detection
+
+**Script:** `1_1_univariate_outlier_detection.py`
+
+The script evaluates individual raw numerical attributes using absolute Z-scores above 3 and IQR fences with multiplier 1.5. Supplementary log-scale Z-scores and extreme IQR fences (multiplier 3) provide additional perspectives on skewed distributions. Flags indicate unusual observations, not confirmed errors or fraud.
+
+**Outputs:** `1A_UNIVARIATE_OUTLIERS_DATASET.csv`, `1B_UNIVARIATE_OUTLIER_REPORT.csv`, `1C_UNIVARIATE_OUTLIER_PLOTS.png`. The report records bounds and detection counts by feature and method.
+
+## 6.3 Multivariate detection results
+
+The 13 selected features cover transaction amounts, customer behavior, velocity and cyclical transaction time. StandardScaler is applied before fitting both methods. Isolation Forest uses 200 trees and random seed 42; LOF uses 20 neighbors. Both use contamination 0.05, an assumed anomaly fraction rather than an estimated fraud prevalence.
+
+| Metric | Isolation Forest | LOF |
+|---|---:|---:|
+| Flagged rows | 2,000 | 2,000 |
+| Fraud among flagged rows | 691 | 693 |
+| Fraud share among flagged rows | 34.55% | 34.65% |
+
+301 rows were flagged by both methods; 3,699 were flagged by at least one. The small difference in fraud share does not establish superiority. Anomaly flags are not fraud predictions. These figures are from the committed 2E JSON report.
+
+**Outputs:** `2E_MULTIVARIATE_OUTLIER_RESULTS.csv` and `2E_MULTIVARIATE_OUTLIER_REPORT.json`.
+
+## 6.4 Outlier treatment
+
+**Script:** `3_1_outlier_treatment.py`
+
+The script reviews detections using domain validity, fraud share, currency concentration, low activity and repeated customers. Impossible values are replaced with the median and flagged. Corrected detection uses log1p for skewed monetary features and customer-level analysis where appropriate. Confirmed detections require agreement between Z-score and IQR. No rows are removed; confirmed extremes are capped in new columns and re-scaled, preserving original values.
+
+**Outputs:** `3A_OUTLIER_TREATED_DATASET.csv`, `3B_DETECTION_REVIEW_REPORT.csv`, `3C_OUTLIER_TREATMENT_REPORT.csv`, `3D_OUTLIER_HANDLING_SUMMARY.csv`, and plots 3E–3H.
+
+## 6.5 Summary statistics
+
+**Script:** `4_1_summary_statistics.py`
+
+Using 3A, the script reports location, spread and shape (including median, variance, IQR, MAD, skewness and excess kurtosis), categorical frequencies and fraud shares. It compares original and capped values and summarizes numeric features by fraud class.
+
+**Outputs:** `4A_SUMMARY_STATISTICS.csv`, `4B_SUMMARY_STATISTICS_BY_CLASS.csv`, `4C_CATEGORICAL_FREQUENCIES.csv`, `4D_TREATMENT_COMPARISON.csv`, and plots 4E–4F.
+
+## 6.6 Multivariate data exploration
+
+**Script:** `5_1_multivariate_data_exploration.py`
+
+Using 3A, the analysis examines covariance, Pearson and Spearman correlations, Cramér's V, correlation ratio (eta), multidimensional data cubes and a two-component PCA projection for visualization. Continuous features use capped values where available, with original Pearson correlations reported for comparison. Associations do not imply causation.
+
+**Outputs:** `5A_COVARIANCE_MATRIX.csv`, `5B_CORRELATION_PAIRS.csv`, `5C_MIXED_ASSOCIATIONS.csv`, `5D_DATA_CUBE.csv`, `5E_PCA_EXPLORATION.csv`, and plots 5F–5K.
+
+# 7. Additional experimental analysis
+
+## 7.1 Parameter sensitivity analysis
+
+**Script:** `6_1_parameter_sensitivity_analysis.py`
+
+Thirteen configurations vary one parameter at a time on the same 8A sample. Fraud labels are used only for descriptive evaluation. Jaccard overlap measures agreement with the baseline detection set.
+
+| Method | Contamination | Trees | Neighbors | Seconds | Outliers | Fraud | Fraud share | Fraud recall | Jaccard |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| IF | 5% | 200 | — | 1.35 | 2,000 | 691 | 34.55% | 8.02% | 1.0000 |
+| IF | 1% | 200 | — | 1.30 | 400 | 121 | 30.25% | 1.40% | 0.2000 |
+| IF | 3% | 200 | — | 1.16 | 1,200 | 389 | 32.42% | 4.52% | 0.6000 |
+| IF | 10% | 200 | — | 1.20 | 4,000 | 1,487 | 37.18% | 17.26% | 0.5000 |
+| IF | 5% | 100 | — | 0.59 | 2,000 | 799 | 39.95% | 9.27% | 0.8265 |
+| IF | 5% | 300 | — | 1.82 | 2,000 | 686 | 34.30% | 7.96% | 0.9305 |
+| LOF | 5% | — | 20 | 17.37 | 2,000 | 693 | 34.65% | 8.04% | 1.0000 |
+| LOF | 1% | — | 20 | 12.41 | 400 | 145 | 36.25% | 1.68% | 0.2000 |
+| LOF | 3% | — | 20 | 16.26 | 1,200 | 416 | 34.67% | 4.83% | 0.6000 |
+| LOF | 10% | — | 20 | 18.47 | 4,000 | 1,304 | 32.60% | 15.14% | 0.5000 |
+| LOF | 5% | — | 10 | 16.17 | 2,000 | 709 | 35.45% | 8.23% | 0.6013 |
+| LOF | 5% | — | 30 | 20.73 | 2,000 | 692 | 34.60% | 8.03% | 0.7544 |
+| LOF | 5% | — | 50 | 23.87 | 2,000 | 678 | 33.90% | 7.87% | 0.6207 |
+
+At 5% contamination, Isolation Forest with 100 trees achieved 39.95% fraud share versus 34.55% at baseline, with 108 additional fraud records flagged and approximately 56% less runtime in this run. LOF with 10 neighbors achieved 35.45% versus 34.65% at baseline. These are sample-specific observations, not independently validated improvements. Baseline parameters remain unchanged to preserve downstream reproducibility.
+
+![Parameter sensitivity analysis](dataset/phase_2/6B_PARAMETER_SENSITIVITY_PLOTS.png)
+
+**Outputs:** `6A_PARAMETER_SENSITIVITY_REPORT.csv`, `6B_PARAMETER_SENSITIVITY_PLOTS.png`.
+
+## 7.2 Ensemble outlier detection
+
+**Script:** `6_2_ensemble_outlier_detection.py`
+
+The ensemble counts votes from primary raw Z-score, primary IQR, Isolation Forest and LOF before treatment. The agreement score ranges from 0 to 4; votes are not independent or calibrated fraud probabilities.
+
+| Agreement score | Transactions | Fraud | Fraud share |
+|---:|---:|---:|---:|
+| 0 | 21,333 | 3,537 | 16.58% |
+| 1 | 12,844 | 3,327 | 25.90% |
+| 2 | 3,696 | 1,083 | 29.30% |
+| 3 | 1,893 | 548 | 28.95% |
+| 4 | 231 | 120 | 51.95% |
+| Total | 39,997 | 8,615 | 21.54% |
+
+Unanimous detections have approximately 2.41 times the overall fraud prevalence. However, they capture only 120 of 8,615 fraud records (1.39%), and fraud share does not increase monotonically across all scores. Agreement is therefore useful for descriptive prioritization, not as a standalone fraud classifier.
+
+![Ensemble agreement analysis](dataset/phase_2/6E_ENSEMBLE_ANALYSIS_PLOTS.png)
+
+**Outputs:** `6C_ENSEMBLE_OUTLIER_RESULTS.csv`, `6D_ENSEMBLE_OUTLIER_REPORT.csv`, `6E_ENSEMBLE_ANALYSIS_PLOTS.png`.
+
+# 8. Summary of Phase II results
+
+| Stage | Outcome |
+|---|---|
+| Univariate detection | Feature-level flags, bounds and boxplots |
+| Multivariate detection | 2,000 flags per method; 301 shared; 3,699 unique |
+| Treatment | Reviewed detections, separate capped and scaled features |
+| Summary statistics | Numeric, categorical and class-specific summaries |
+| Exploration | Association matrices, data cubes and visual projections |
+| Sensitivity analysis | 13 configurations evaluated |
+| Ensemble | 231 unanimous flags, including 120 fraud records |
+
+Detailed numerical results for univariate detection, treatment, statistics and exploration are available in their generated reports; their contents were not independently verified for this documentation revision.
+
+# 9. Project structure
 
 ```text
 PVDH-Grupi12/
 ├── dataset/
 │   ├── synthetic_fraud_data.csv
 │   ├── exchange_rates_2024.csv
-│   └── phase_1/
-│       ├── 1A_ ... 1D_    # Task 1: format profiling, standardization, type validation, quality comparison
-│       ├── 2A_, 2B_       # Task 2: missing-value report, handled dataset
-│       ├── 3A_, 3B_       # Task 3: duplicates report, deduplicated dataset
-│       ├── 4A_ ... 4E_    # Task 4: integrated dataset, aggregations
-│       ├── 5A_ ... 5E_    # Task 5: samples and sampling report
-│       ├── 6A_, 6B_       # Task 6: feature creation
-│       ├── 7A_, 7B_       # Task 7: discretization & binarization
-│       ├── 8A_, 8B_       # Task 8: transformation & normalization
-│       ├── 9A_, 9B_       # Task 9: feature relationship analysis
-│       ├── 10A_, 10B_     # Task 10: feature subset selection
-│       └── 11A_ ... 11D_  # Task 11: PCA artifacts
+│   ├── phase_1/
+│   │   ├── 1A_ ... 1D_    # Task 1: format profiling, standardization, type validation, quality comparison
+│   │   ├── 2A_, 2B_       # Task 2: missing-value report, handled dataset
+│   │   ├── 3A_, 3B_       # Task 3: duplicates report, deduplicated dataset
+│   │   ├── 4A_ ... 4E_    # Task 4: integrated dataset, aggregations
+│   │   ├── 5A_ ... 5E_    # Task 5: samples and sampling report
+│   │   ├── 6A_, 6B_       # Task 6: feature creation
+│   │   ├── 7A_, 7B_       # Task 7: discretization & binarization
+│   │   ├── 8A_, 8B_       # Task 8: transformation & normalization
+│   │   ├── 9A_, 9B_       # Task 9: feature relationship analysis
+│   │   ├── 10A_, 10B_     # Task 10: feature subset selection
+│   │   └── 11A_ ... 11D_  # Task 11: PCA artifacts
+│   └── phase_2/
+│       ├── 1A_ ... 1C_
+│       ├── 2E_
+│       ├── 3A_ ... 3H_
+│       ├── 4A_ ... 4F_
+│       ├── 5A_ ... 5K_
+│       └── 6A_ ... 6E_  # Additional experiments
 ├── src/
-│   └── phase_1/           # Preprocessing scripts
+│   ├── phase_1/           # Preprocessing scripts
+│   └── phase_2/           # Detection, treatment, exploration and experiments
 ├── tests/                 # Automated tests
 └── README.md
 ```
 
-# 7. How to run the project
+
+# 10. How to run the project
 
 ### Clone the repository
 
@@ -458,7 +587,7 @@ source .venv/bin/activate
 ### Install the dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install numpy pandas scipy scikit-learn joblib matplotlib pytest
 ```
 
 Some large data files may use Git LFS:
@@ -500,8 +629,27 @@ If `dataset/phase_1/10A_FEATURE_SUBSET_DATASET.csv` already exists:
 python .\src\phase_1\11_1_dimensionality_reduction.py
 ```
 
-### Run tests
+### Run Phase II
 
+From the repository root, with dependencies installed and real LFS data available:
+
+```powershell
+git lfs pull
+py src/phase_2/1_1_univariate_outlier_detection.py
+py src/phase_2/2_1_multivariate_outlier_detection.py
+py src/phase_2/3_1_outlier_treatment.py
+py src/phase_2/4_1_summary_statistics.py
+py src/phase_2/5_1_multivariate_data_exploration.py
+```
+
+### Run additional experiments
+
+```powershell
+py src/phase_2/6_1_parameter_sensitivity_analysis.py
+py src/phase_2/6_2_ensemble_outlier_detection.py
+```
+
+# 11. Testing and validation
 PCA tests:
 
 ```powershell
@@ -515,3 +663,9 @@ python -m pytest tests -v
 ```
 
 Tests that check the generated outputs are skipped automatically when the data files are not available (for example, when only Git LFS pointers are present).
+
+Phase II multivariate detection: 3 tests passed in the reported local run. Run the complete suite to confirm the current combined test count. Additional experiment tests can be run with:
+
+```powershell
+py -m pytest tests/test_parameter_sensitivity.py tests/test_ensemble_outlier_detection.py -v
+```
