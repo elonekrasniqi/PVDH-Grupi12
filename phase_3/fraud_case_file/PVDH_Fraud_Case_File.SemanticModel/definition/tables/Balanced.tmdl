@@ -1,0 +1,40 @@
+table Balanced
+	lineageTag: 221acc5f-db81-5309-9e5c-c6d9f773dddd
+
+	measure 'Balanced Training Rows' = SUM(Balanced[rows])
+		formatString: #,0
+		lineageTag: 7752f2d3-a4a8-597d-8bb7-2db0cced633f
+
+	measure 'Synthetic Fraud Rows' = SUM(Balanced[synthetic_rows])
+		formatString: #,0
+		lineageTag: 2db027e0-aa34-53c2-8b1b-06a14c39fa71
+
+	column rows
+		dataType: int64
+		lineageTag: 9f7b8058-cdc0-521a-a774-3fc1cf95c36c
+		summarizeBy: none
+		sourceColumn: rows
+
+	column synthetic_rows
+		dataType: int64
+		lineageTag: 61a55ca9-68fc-5e21-ac8a-17320ddb84ef
+		summarizeBy: none
+		sourceColumn: synthetic_rows
+
+	column fraud_share_pct
+		dataType: double
+		lineageTag: 7fcd2059-c630-5600-bdf9-376b83f07fc9
+		summarizeBy: none
+		sourceColumn: fraud_share_pct
+
+	partition Balanced = m
+		mode: import
+		source =
+				let
+				    T12BRaw = Csv.Document(File.Contents(DataFolder & "phase_1\12B_ADASYN_REPORT.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    T12B = Table.PromoteHeaders(T12BRaw, [PromoteAllScalars=true]),
+				    After = Table.SelectRows(T12B, each [stage] = "after"),
+				    Kept = Table.SelectColumns(After, {"rows", "synthetic_rows", "fraud_share_pct"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"rows", Int64.Type}, {"synthetic_rows", Int64.Type}, {"fraud_share_pct", type number}}, "en-US")
+				in
+				    Typed

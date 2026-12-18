@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dc71decfa99459848058",
+  "position": {
+    "x": 800,
+    "y": 170,
+    "z": 5,
+    "height": 130,
+    "width": 1080,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "Recall Score"
+                }
+              },
+              "queryRef": "ModelEvaluation.Recall Score",
+              "nativeQueryRef": "Recall Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "Precision Score"
+                }
+              },
+              "queryRef": "ModelEvaluation.Precision Score",
+              "nativeQueryRef": "Precision Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "F1 Score"
+                }
+              },
+              "queryRef": "ModelEvaluation.F1 Score",
+              "nativeQueryRef": "F1 Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "PR AUC"
+                }
+              },
+              "queryRef": "ModelEvaluation.PR AUC",
+              "nativeQueryRef": "PR AUC"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142D4E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

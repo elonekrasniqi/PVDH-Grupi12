@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ac0b519b1a4c51bcb91a",
+  "position": {
+    "x": 40,
+    "y": 700,
+    "z": 8,
+    "height": 360,
+    "width": 900,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "training_data"
+                }
+              },
+              "queryRef": "ModelEvaluation.training_data",
+              "nativeQueryRef": "training_data",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "Missed Frauds"
+                }
+              },
+              "queryRef": "ModelEvaluation.Missed Frauds",
+              "nativeQueryRef": "Missed Frauds"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "False Alarms"
+                }
+              },
+              "queryRef": "ModelEvaluation.False Alarms",
+              "nativeQueryRef": "False Alarms"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Missed Frauds vs False Alarms (test set)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

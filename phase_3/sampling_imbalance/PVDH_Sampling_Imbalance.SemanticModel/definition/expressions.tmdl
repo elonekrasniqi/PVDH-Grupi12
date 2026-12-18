@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\brike\Desktop\master-fiek\PVDH-Grupi12\dataset\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d64cc910-7805-5c7f-8a7c-4082580b11d6
+
+	annotation PBI_ResultType = Text

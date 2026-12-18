@@ -1,0 +1,41 @@
+table MerchantCategory
+	lineageTag: 1295ec04-9cfc-51ee-9a1b-9b6c0ae633b7
+
+	measure 'Merchant Fraud Rate' = DIVIDE(SUM(MerchantCategory[fraud_transactions]), SUM(MerchantCategory[total_transactions]), 0)
+		formatString: 0.0%
+		lineageTag: 1fd56acf-1ec3-5af6-8faf-b7cd370f9d24
+
+	column merchant_category
+		dataType: string
+		lineageTag: 76ff3439-fb02-5ac7-82bf-24f1381fc199
+		summarizeBy: none
+		sourceColumn: merchant_category
+
+	column total_transactions
+		dataType: int64
+		lineageTag: 255d0d68-96e3-5f64-9776-310450a883f8
+		summarizeBy: none
+		sourceColumn: total_transactions
+
+	column fraud_transactions
+		dataType: int64
+		lineageTag: eb891095-93a7-5a1c-9709-70bdce39aff8
+		summarizeBy: none
+		sourceColumn: fraud_transactions
+
+	column total_amount_usd
+		dataType: double
+		lineageTag: 6e2255ab-543b-5967-9599-3ea0b23659b4
+		summarizeBy: none
+		sourceColumn: total_amount_usd
+
+	partition MerchantCategory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "phase_1\4E_AGGREGATED_BY_MERCHANT_CATEGORY.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Kept = Table.SelectColumns(Promoted, {"merchant_category", "total_transactions", "fraud_transactions", "total_amount_usd"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"merchant_category", type text}, {"total_transactions", Int64.Type}, {"fraud_transactions", Int64.Type}, {"total_amount_usd", type number}}, "en-US")
+				in
+				    Typed

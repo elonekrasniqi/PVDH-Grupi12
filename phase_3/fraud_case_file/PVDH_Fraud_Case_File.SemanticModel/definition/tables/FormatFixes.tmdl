@@ -1,0 +1,51 @@
+table FormatFixes
+	lineageTag: 7884a683-64ee-5e0b-a37f-da0647613bc9
+
+	measure 'Share Affected Before' = DIVIDE(SUM(FormatFixes[before_format_issue_count]), SUM(FormatFixes[before_total_rows]), 0)
+		formatString: 0.0%
+		lineageTag: 4d1f7cac-7c91-5671-9b0c-b3c1e1ea3a7c
+
+	measure 'Share Affected After' = DIVIDE(SUM(FormatFixes[after_format_issue_count]), SUM(FormatFixes[before_total_rows]), 0)
+		formatString: 0.0%
+		lineageTag: f82d9e03-3582-5205-ae8e-7662bf25997e
+
+	measure 'Format Issues Fixed' = SUM(FormatFixes[before_format_issue_count]) - SUM(FormatFixes[after_format_issue_count])
+		formatString: #,0
+		lineageTag: d18d81c9-ad20-5166-ba3c-6b3b9db93504
+
+	column field
+		dataType: string
+		lineageTag: 08343de7-4f4d-5d55-a958-53a56836817e
+		summarizeBy: none
+		sourceColumn: field
+
+	column before_total_rows
+		dataType: int64
+		lineageTag: 7f83206a-7570-5b90-8879-062bb404ac40
+		summarizeBy: none
+		sourceColumn: before_total_rows
+
+	column before_format_issue_count
+		dataType: int64
+		lineageTag: 95b74467-7dcd-5d7a-b8ff-02aa15cf8f35
+		summarizeBy: none
+		sourceColumn: before_format_issue_count
+
+	column after_format_issue_count
+		dataType: int64
+		lineageTag: c5a2a442-317a-5b93-8a3e-25c218a4c40a
+		summarizeBy: none
+		sourceColumn: after_format_issue_count
+
+	partition FormatFixes = m
+		mode: import
+		source =
+				let
+				    TRaw = Csv.Document(File.Contents(DataFolder & "phase_1\1D_DATA_QUALITY_COMPARISON.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    T = Table.PromoteHeaders(TRaw, [PromoteAllScalars=true]),
+				    Kept = Table.SelectColumns(T, {"column", "before_total_rows", "before_format_issue_count", "after_format_issue_count"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"column", type text}, {"before_total_rows", Int64.Type}, {"before_format_issue_count", Int64.Type}, {"after_format_issue_count", Int64.Type}}, "en-US"),
+				    Filtered = Table.SelectRows(Typed, each [before_format_issue_count] > 0),
+				    Renamed = Table.RenameColumns(Filtered, {{"column", "field"}})
+				in
+				    Renamed

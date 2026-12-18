@@ -1,0 +1,47 @@
+table OutlierConfidence
+	lineageTag: 219ccee8-91e2-5566-8e46-93b712a257ee
+
+	measure 'Confidence Fraud Rate' = AVERAGE(OutlierConfidence[fraud_rate])
+		formatString: 0.0%
+		lineageTag: 4a012612-2dea-539a-9d2d-17df069b0a36
+
+	measure 'Confidence Rows' = SUM(OutlierConfidence[rows])
+		formatString: #,0
+		lineageTag: 56e920c3-b05b-57a0-b18e-162f4063736e
+
+	column confidence
+		dataType: string
+		lineageTag: 41f61d6b-5c13-5749-aca0-7102a7c9ef23
+		summarizeBy: none
+		sourceColumn: confidence
+		sortByColumn: confidence_order
+
+	column confidence_order
+		dataType: int64
+		lineageTag: 22724533-4534-5e21-9df5-a18238b9dc4f
+		summarizeBy: none
+		sourceColumn: confidence_order
+
+	column rows
+		dataType: int64
+		lineageTag: c724a10b-2438-522c-abe2-7f0960c951f1
+		summarizeBy: none
+		sourceColumn: rows
+
+	column fraud_rate
+		dataType: double
+		lineageTag: 078b43d7-fde6-5534-a6c4-6f9dfafa9454
+		summarizeBy: none
+		sourceColumn: fraud_rate
+
+	partition OutlierConfidence = m
+		mode: import
+		source =
+				let
+				    TRaw = Csv.Document(File.Contents(DataFolder & "phase_2\3D_OUTLIER_HANDLING_SUMMARY.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    T = Table.PromoteHeaders(TRaw, [PromoteAllScalars=true]),
+				    L = (m as text) as number => Number.From(Table.SelectRows(T, each [metric] = m){0}[value], "en-US"),
+				    Rows = Table.FromRows({{"High confidence", 0, L("confidence = high: rows"), L("confidence = high: fraud rate")}, {"Medium confidence", 1, L("confidence = medium: rows"), L("confidence = medium: fraud rate")}, {"Low confidence", 2, L("confidence = low: rows"), L("confidence = low: fraud rate")}}, {"confidence", "confidence_order", "rows", "fraud_rate"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"confidence", type text}, {"confidence_order", Int64.Type}, {"rows", Int64.Type}, {"fraud_rate", type number}})
+				in
+				    Typed

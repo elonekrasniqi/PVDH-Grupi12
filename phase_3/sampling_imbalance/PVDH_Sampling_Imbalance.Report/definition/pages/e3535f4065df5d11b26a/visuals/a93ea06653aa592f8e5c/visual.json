@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a93ea06653aa592f8e5c",
+  "position": {
+    "x": 680,
+    "y": 700,
+    "z": 8,
+    "height": 360,
+    "width": 1200,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "method_label"
+                }
+              },
+              "queryRef": "SamplingMethods.method_label",
+              "nativeQueryRef": "method_label"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "Sample Rows"
+                }
+              },
+              "queryRef": "SamplingMethods.Sample Rows",
+              "nativeQueryRef": "Sample Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "Sample Fraud Rate"
+                }
+              },
+              "queryRef": "SamplingMethods.Sample Fraud Rate",
+              "nativeQueryRef": "Sample Fraud Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "Mean Amount USD"
+                }
+              },
+              "queryRef": "SamplingMethods.Mean Amount USD",
+              "nativeQueryRef": "Mean Amount USD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "Mean Amount Shift"
+                }
+              },
+              "queryRef": "SamplingMethods.Mean Amount Shift",
+              "nativeQueryRef": "Mean Amount Shift"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "Country Share Drift pp"
+                }
+              },
+              "queryRef": "SamplingMethods.Country Share Drift pp",
+              "nativeQueryRef": "Country Share Drift pp"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sampling Method Comparison'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

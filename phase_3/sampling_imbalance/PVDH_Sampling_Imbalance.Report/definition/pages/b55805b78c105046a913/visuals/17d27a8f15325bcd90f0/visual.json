@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "17d27a8f15325bcd90f0",
+  "position": {
+    "x": 960,
+    "y": 700,
+    "z": 9,
+    "height": 360,
+    "width": 920,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "training_data"
+                }
+              },
+              "queryRef": "ModelEvaluation.training_data",
+              "nativeQueryRef": "training_data",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "ModelEvaluation.model",
+              "nativeQueryRef": "model",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelEvaluation"
+                    }
+                  },
+                  "Property": "PR AUC"
+                }
+              },
+              "queryRef": "ModelEvaluation.PR AUC",
+              "nativeQueryRef": "PR AUC"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PR AUC by Training Data'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

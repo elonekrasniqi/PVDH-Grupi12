@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "43d78f7ad1a352208f0b",
+  "position": {
+    "x": 680,
+    "y": 700,
+    "z": 8,
+    "height": 360,
+    "width": 1200,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DomainChecks"
+                    }
+                  },
+                  "Property": "check"
+                }
+              },
+              "queryRef": "DomainChecks.check",
+              "nativeQueryRef": "check"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DomainChecks"
+                    }
+                  },
+                  "Property": "Violations Found"
+                }
+              },
+              "queryRef": "DomainChecks.Violations Found",
+              "nativeQueryRef": "Violations Found"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Integrity checks: violations found (1 known, imputed in Phase I)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

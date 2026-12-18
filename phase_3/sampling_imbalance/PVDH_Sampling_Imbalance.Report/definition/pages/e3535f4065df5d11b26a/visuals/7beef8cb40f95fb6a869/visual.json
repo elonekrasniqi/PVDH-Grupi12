@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7beef8cb40f95fb6a869",
+  "position": {
+    "x": 660,
+    "y": 320,
+    "z": 5,
+    "height": 360,
+    "width": 600,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "method_label"
+                }
+              },
+              "queryRef": "SamplingMethods.method_label",
+              "nativeQueryRef": "method_label",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SamplingMethods"
+                    }
+                  },
+                  "Property": "Mean Amount Shift"
+                }
+              },
+              "queryRef": "SamplingMethods.Mean Amount Shift",
+              "nativeQueryRef": "Mean Amount Shift"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mean Amount Shift vs Population'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

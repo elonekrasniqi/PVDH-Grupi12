@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6ca13c1f805a564a9638",
+  "position": {
+    "x": 40,
+    "y": 320,
+    "z": 4,
+    "height": 360,
+    "width": 600,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutlierStages"
+                    }
+                  },
+                  "Property": "stage"
+                }
+              },
+              "queryRef": "OutlierStages.stage",
+              "nativeQueryRef": "stage",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutlierStages"
+                    }
+                  },
+                  "Property": "Fraud Cases Lost If Removed"
+                }
+              },
+              "queryRef": "OutlierStages.Fraud Cases Lost If Removed",
+              "nativeQueryRef": "Fraud Cases Lost If Removed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fraud cases lost if the rows were deleted'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

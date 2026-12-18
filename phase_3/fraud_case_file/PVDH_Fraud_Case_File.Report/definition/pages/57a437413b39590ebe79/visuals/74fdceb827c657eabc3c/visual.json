@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "74fdceb827c657eabc3c",
+  "position": {
+    "x": 1280,
+    "y": 320,
+    "z": 6,
+    "height": 360,
+    "width": 600,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutlierConfidence"
+                    }
+                  },
+                  "Property": "confidence"
+                }
+              },
+              "queryRef": "OutlierConfidence.confidence",
+              "nativeQueryRef": "confidence",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutlierConfidence"
+                    }
+                  },
+                  "Property": "Confidence Fraud Rate"
+                }
+              },
+              "queryRef": "OutlierConfidence.Confidence Fraud Rate",
+              "nativeQueryRef": "Confidence Fraud Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fraud rate by outlier confidence'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

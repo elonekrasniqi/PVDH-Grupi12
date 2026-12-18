@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2cc614d11c375c6d93fd",
+  "position": {
+    "x": 40,
+    "y": 75,
+    "z": 2,
+    "height": 85,
+    "width": 1840,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Stratified sampling reproduces the 21.54% fraud rate exactly but shifts the mean transaction amount by -17.9%. The balanced sample forces 50% fraud, which lifts the mean amount by 31.5% and moves country shares by 3.6 pp: good for training, wrong for reporting. SMOTE and ADASYN both raise the training set from 21.5% to 50% fraud by adding 18,213 synthetic rows.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

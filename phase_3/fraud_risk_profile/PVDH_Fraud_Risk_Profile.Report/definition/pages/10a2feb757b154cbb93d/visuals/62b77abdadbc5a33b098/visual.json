@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "62b77abdadbc5a33b098",
+  "position": {
+    "x": 40,
+    "y": 75,
+    "z": 2,
+    "height": 85,
+    "width": 1840,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fraud is a geography and channel problem, not a merchant problem. Brazil, Mexico, Nigeria and Russia run 37-41% fraud against 6.8-8.1% in the other eight countries, while every merchant category sits between 21.1% and 21.8%. In the data cube, POS and card-present transactions are 100% fraud in every country.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

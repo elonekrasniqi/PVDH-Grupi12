@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "887b8e991c2a56899c4c",
+  "position": {
+    "x": 40,
+    "y": 78,
+    "z": 2,
+    "height": 80,
+    "width": 1840,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Z-score and IQR flagged 18,258 suspects, but removing them would have deleted 57.7% of all fraud cases. After review only 3,005 rows are real outliers (47.7% fraud). The verdict: remove nothing, cap the extremes, and keep the flags as features.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#B8C0DA"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

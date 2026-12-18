@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a16b1b2728745f1fa431",
+  "position": {
+    "x": 40,
+    "y": 700,
+    "z": 7,
+    "height": 360,
+    "width": 620,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "stackedColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassBalance"
+                    }
+                  },
+                  "Property": "dataset"
+                }
+              },
+              "queryRef": "ClassBalance.dataset",
+              "nativeQueryRef": "dataset",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassBalance"
+                    }
+                  },
+                  "Property": "Legitimate Rows"
+                }
+              },
+              "queryRef": "ClassBalance.Legitimate Rows",
+              "nativeQueryRef": "Legitimate Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassBalance"
+                    }
+                  },
+                  "Property": "Fraud Rows"
+                }
+              },
+              "queryRef": "ClassBalance.Fraud Rows",
+              "nativeQueryRef": "Fraud Rows"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Training Set Before and After Oversampling'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

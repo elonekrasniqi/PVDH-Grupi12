@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ab84c913bcc0521cbf0d",
+  "position": {
+    "x": 680,
+    "y": 700,
+    "z": 7,
+    "height": 360,
+    "width": 1200,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MissingValues"
+                    }
+                  },
+                  "Property": "field"
+                }
+              },
+              "queryRef": "MissingValues.field",
+              "nativeQueryRef": "field"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MissingValues"
+                    }
+                  },
+                  "Property": "Missing Cells"
+                }
+              },
+              "queryRef": "MissingValues.Missing Cells",
+              "nativeQueryRef": "Missing Cells"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MissingValues"
+                    }
+                  },
+                  "Property": "strategy"
+                }
+              },
+              "queryRef": "MissingValues.strategy",
+              "nativeQueryRef": "strategy"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'How each gap was filled'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,3 @@
+relationship bdebde0b-ac55-5dbb-8bad-c75a8a89322b
+	fromColumn: CubeCountryChannel.country
+	toColumn: Country.country

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0103b3c28af45c2f90cd",
+  "position": {
+    "x": 680,
+    "y": 170,
+    "z": 4,
+    "height": 420,
+    "width": 1200,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PcaLoadings"
+                    }
+                  },
+                  "Property": "feature"
+                }
+              },
+              "queryRef": "PcaLoadings.feature",
+              "nativeQueryRef": "feature",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PcaLoadings"
+                    }
+                  },
+                  "Property": "PC"
+                }
+              },
+              "queryRef": "PcaLoadings.PC",
+              "nativeQueryRef": "PC",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PcaLoadings"
+                    }
+                  },
+                  "Property": "Loading Value"
+                }
+              },
+              "queryRef": "PcaLoadings.Loading Value",
+              "nativeQueryRef": "Loading Value"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PCA Loadings: Feature x Component'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "636b2f954fec5969b048",
+  "position": {
+    "x": 980,
+    "y": 690,
+    "z": 9,
+    "height": 370,
+    "width": 900,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CubeChannelCardPresent"
+                    }
+                  },
+                  "Property": "channel"
+                }
+              },
+              "queryRef": "CubeChannelCardPresent.channel",
+              "nativeQueryRef": "channel",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CubeChannelCardPresent"
+                    }
+                  },
+                  "Property": "card_presence"
+                }
+              },
+              "queryRef": "CubeChannelCardPresent.card_presence",
+              "nativeQueryRef": "card_presence",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CubeChannelCardPresent"
+                    }
+                  },
+                  "Property": "Channel Fraud Rate"
+                }
+              },
+              "queryRef": "CubeChannelCardPresent.Channel Fraud Rate",
+              "nativeQueryRef": "Channel Fraud Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fraud Rate by Channel x Card Presence'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

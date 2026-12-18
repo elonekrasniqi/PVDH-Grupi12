@@ -1,0 +1,88 @@
+{
+  "name": "Fraud Noir",
+  "dataColors": [
+    "#FF4D6D",
+    "#2EC4B6",
+    "#FFB703",
+    "#4EA8DE",
+    "#9D79F2",
+    "#F77F00",
+    "#8ECAE6",
+    "#B5E48C"
+  ],
+  "background": "#151C33",
+  "foreground": "#E6EAF5",
+  "tableAccent": "#FF4D6D",
+  "maximum": "#FF4D6D",
+  "center": "#FFB703",
+  "minimum": "#2EC4B6",
+  "good": "#2EC4B6",
+  "neutral": "#FFB703",
+  "bad": "#FF4D6D",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#151C33"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2A3358"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#E6EAF5"
+              }
+            },
+            "fontSize": 13,
+            "bold": true
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#B8C0DA"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#B8C0DA"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#B8C0DA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
