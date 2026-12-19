@@ -1,6 +1,6 @@
 # Phase III: Power BI Visualisation
 
-Project file: `PVDH_Fraud_Analytics.pbix` (Power BI Desktop, December 2026 version or newer).
+Project file: `PVDH_Fraud_Analytics.pbix`.
 
 The report has nine pages. It visualises the synthetic card-fraud dataset used in Phases I and II
 (about 400,000 transactions, 21.54% fraud).
